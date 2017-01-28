@@ -19,3 +19,5 @@ Please list your ideas and feature requests here so samtap and other devs can ch
 - Two way audio
 
 - Sub-stream (dual stream 1080p30 + 480p30)
+
+- SMB (Samba) server to access files on the camera/SD card/USB
