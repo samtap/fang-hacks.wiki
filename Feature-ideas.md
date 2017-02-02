@@ -6,7 +6,7 @@ Please list your ideas and feature requests here so samtap and other devs can ch
 
   - Sub-stream (dual stream 1080p30 + 480p30)
 
-  - Allow to chose between RTSP and WebRTC (usefull for webapp and/or android/ios app) 
+  - Allow to chose between RTSP and RTMP (usefull for webapp and/or android/ios app) 
 
 
 - Recording : 
