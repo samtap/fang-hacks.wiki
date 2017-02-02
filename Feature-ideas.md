@@ -1,23 +1,42 @@
 Please list your ideas and feature requests here so samtap and other devs can choose and develop whichever they think is useful and/or possible. Feel free to add your comments or even organize the ideas into categories if neccessary.
 
-- mounting a mass storage device connected to the USB port
+- Stream
 
-- playing audio files from any of the mounted volumes
+  - Two way audio
 
-- DLNA and AirPlay server to play music from a remote device
+  - Sub-stream (dual stream 1080p30 + 480p30)
 
-- taking photos and uploading them to FTP / sending them in email every X minutes
+  - Allow to chose between RTSP and WebRTC (usefull for webapp and/or android/ios app) 
 
-- disabling the status light, just like in the Mi Home app
 
-- HW Motion detection
+- Recording : 
 
-- Record to SD card/loop recording (FFMPEG?)
+  - Record to SD card/loop recording (FFMPEG?)
 
-- web UI to configure resolution/bitrate/IR control (IR cut and/or IR LED setting)/enable OSD
+  - SMB (Samba) server to access files on the camera/SD card/USB
 
-- Two way audio
+  - taking photos and uploading them to FTP / sending them in email every X minutes
 
-- Sub-stream (dual stream 1080p30 + 480p30)
+  - mounting a mass storage device connected to the USB port
 
-- SMB (Samba) server to access files on the camera/SD card/USB
+
+- Motion Detection
+
+  - PIR Motion detection
+
+  - HW Motion detection
+
+
+- Audio
+
+  - playing audio files from any of the mounted volumes
+
+  - DLNA and AirPlay server to play music from a remote device
+
+
+- WebUI and conf
+
+  - disabling the status light, just like in the Mi Home app
+
+  - web UI to configure resolution/bitrate/IR control (IR cut and/or IR LED setting)/enable OSD
+
