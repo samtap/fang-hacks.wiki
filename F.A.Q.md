@@ -8,8 +8,7 @@ Table of Contents
       * [The RTSP server doesn't start](#the-rtsp-server-doesnt-start)
       * [Things don't appear to work, rtsp server refuses to start or other weird issues](#things-dont-appear-to-work-rtsp-server-refuses-to-start-or-other-weird-issues)
       * [The timezone is incorrect](#the-timezone-is-incorrect)
-      * [Difference between "stop cloud" script and "disable cloud" checkbox](#
-
+      * [Difference between "stop cloud" script and "disable cloud" checkbox](#difference-between-stop-cloud-script-and-disable-cloud-checkbox)
 
 ## The device reboots automatically after ~30 seconds
 This happens when the watchdog-timer module (snx_wdt) isn't unloaded. Some people have reported this on the old firmware. Since there's no way to downgrade, it's difficult to develop a fix. Upgrading the firmware is much easier and should resolve the issue.
