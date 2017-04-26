@@ -44,7 +44,7 @@ It should give the following output on the console:
 Technical background:
 Apparently the 0.elf file is a combination of:
 * flash writer code
-* ????? image    (address: 0x00001000)
-* kernel image   (address: 0x000C0000)
-* rootfs image   (address: 0x003C0000)
+* ????? image    (address: 0x00001000,     4.096 bytes)
+* kernel image   (address: 0x000C0000, 3.038.292 bytes)
+* rootfs image   (address: 0x003C0000, 7.155.824 bytes)
 
