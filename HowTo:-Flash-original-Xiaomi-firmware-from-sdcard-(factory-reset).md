@@ -24,24 +24,27 @@ It should give the following output on the console:
     flash start address:0x00001000
     flash end address:0x00001fff
 
-
     index:20
     reservations:0x12345678
     offset:0x00006e84
     size:0x002e5c54
-    flash start address:0x000c0000
+    flash start address:0x000c0000             
     flash end address:0x003bffff
-
 
     index:40
     reservations:0x12345678
     offset:0x002ecad8
     size:0x006d3070
-    flash start address:0x003c0000
+    flash start address:0x003c0000             
     flash end address:0x00abffff
 
     fwupdate end!
 
 
-
+Technical background:
+Apparently the 0.elf file is a combination of:
+* flash writer code
+* ????? image    (address: 0x00001000)
+* kernel image   (address: 0x000C0000)
+* rootfs image   (address: 0x003C0000)
 
