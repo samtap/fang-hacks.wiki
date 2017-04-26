@@ -15,6 +15,7 @@
 The device should now be factory reset. Thus requires the setup process (setup button, qr code scan, etc.)
 
 It should give the following output on the console:
+
     image table size:0x0000003c
     index:0
     reservations:0x12345678
