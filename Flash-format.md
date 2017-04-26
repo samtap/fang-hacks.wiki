@@ -14,9 +14,12 @@ This memory is partitioned in the following segments:
 * 0x00FC0000 through 0x00FFFFFF   256kb user [/dev/mtdblock5]
 
 When running linux. The above memory segment are mapped to the following devices:
-* /dev/mtdblock0 = 768kb
-* /dev/mtdblock1 = 3072kb
-* /dev/mtdblock2 = 7168kb
-* /dev/mtdblock3 = 4096kb
-* /dev/mtdblock4 = 1024kb
-* /dev/mtdblock5 = 256kb
+* /dev/mtdblock0 = 768kb   name=snx-spi
+* /dev/mtdblock1 = 3072kb  name=kernel
+* /dev/mtdblock2 = 7168kb  name=rootfs
+* /dev/mtdblock3 = 4096kb  name=rescue
+* /dev/mtdblock4 = 1024kb  name=etc
+* /dev/mtdblock5 = 256kb   name=userconfig
+The names of the mtdblocks are defined on the uboot>printenv>bootargs variable:
+bootargs=console=ttyS0,115200 root=/dev/mtdblock2 init=/linuxrc mem=64M isp=10M vc=12M vo=0M mtdparts=snx-spi:768k(uboot),3072k(kernel),7168k(rootfs),4096k(rescue),1024k(etc),256k(userconfig)
+bootcmd=loadkernel 0x00007FFC 0x0;bootm 0x00008000
