@@ -1,20 +1,20 @@
 In this howto i describe the steps needed to extract the various parts out of the 0.elf firmware update executable. I've based this howto on the 3.0.3.56 firmware file. When you execute the 0.elf firmware it will flash the firmware and give the following output:
 
-image table size:0x0000003c
-index:0
-reservations:0x12345678
-offset:0x00005e84
-size:0x00001000
-flash start address:0x00001000
-flash end address:0x00001fff
+    image table size:0x0000003c
+    index:0
+    reservations:0x12345678
+    offset:0x00005e84
+    size:0x00001000
+    flash start address:0x00001000
+    flash end address:0x00001fff
 
 
-index:20
-reservations:0x12345678
-offset:0x00006e84
-size:0x002e5c54
-flash start address:0x000c0000
-flash end address:0x003bffff
+    index:20
+    reservations:0x12345678
+    offset:0x00006e84
+    size:0x002e5c54
+    flash start address:0x000c0000
+    flash end address:0x003bffff
 
 1. Extract the firmware file (upd_isa.camera.isc5.bin)
 2. Take the 0.elf file
