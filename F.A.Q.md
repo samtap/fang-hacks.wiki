@@ -4,7 +4,7 @@ Table of Contents
 
    * [Frequently Asked Questions](#frequently-asked-questions)
       * [After applying xiaofang hacks does the camera still work with Mi Home App?](#after-applying-xiaofang-hacks-does-the-camera-still-work-with-mi-home-app)
-      * [What is the purpose of the big USB on the back of the camera?](#what-is-the-purpose-of-the-big-usb-on-the-back-of-the-camera)
+      * [What is the purpose of the "big" USB on the back of the camera?](#what-is-the-purpose-of-the-big-usb-on-the-back-of-the-camera)
       * [The device reboots automatically after ~30 seconds](#the-device-reboots-automatically-after-30-seconds)
       * [Telnet and ssh logins ask for a password](#telnet-and-ssh-logins-ask-for-a-password)
       * [The RTSP server doesn't start](#the-rtsp-server-doesnt-start)
