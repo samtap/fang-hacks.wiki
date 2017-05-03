@@ -3,12 +3,16 @@ Table of Contents
 =================
 
    * [Frequently Asked Questions](#frequently-asked-questions)
+      * [After applying xiaofang hacks does the camera still work with Mi Home App?](#after-applying-xiaofang-hacks-does-the-camera-still-work-with-mi-home-app)
       * [The device reboots automatically after ~30 seconds](#the-device-reboots-automatically-after-30-seconds)
       * [Telnet and ssh logins ask for a password](#telnet-and-ssh-logins-ask-for-a-password)
       * [The RTSP server doesn't start](#the-rtsp-server-doesnt-start)
       * [Things don't appear to work, rtsp server refuses to start or other weird issues](#things-dont-appear-to-work-rtsp-server-refuses-to-start-or-other-weird-issues)
       * [The timezone is incorrect](#the-timezone-is-incorrect)
       * [Difference between "stop cloud" script and "disable cloud" checkbox](#difference-between-stop-cloud-script-and-disable-cloud-checkbox)
+
+## After applying xiaofang hacks does the camera still work with Mi Home App?
+1.only if you disable "stop-cloud" and "rtsp-server" services on the "Manage Services" page. Probably it's a good idea to disable IR-control too.
 
 ## The device reboots automatically after ~30 seconds
 This happens when the watchdog-timer module (snx_wdt) isn't unloaded. Some people have reported this on the old firmware. Since there's no way to downgrade, it's difficult to develop a fix. Upgrading the firmware is much easier and should resolve the issue.
