@@ -4,7 +4,7 @@ Table of Contents
 
    * [Frequently Asked Questions](#frequently-asked-questions)
       * [After applying xiaofang hacks does the camera still work with Mi Home App?](#after-applying-xiaofang-hacks-does-the-camera-still-work-with-mi-home-app)
-      * [What is the purpose of the big USB on the back of the camera?](#what-is-the-purpose-of-the-big-USB-on-the-back-of-the-camera)
+      * [What is the purpose of the big USB on the back of the camera?](#what-is-the-purpose-of-the-big-usb-on-the-back-of-the-camera)
       * [The device reboots automatically after ~30 seconds](#the-device-reboots-automatically-after-30-seconds)
       * [Telnet and ssh logins ask for a password](#telnet-and-ssh-logins-ask-for-a-password)
       * [The RTSP server doesn't start](#the-rtsp-server-doesnt-start)
@@ -15,7 +15,7 @@ Table of Contents
 ## After applying xiaofang hacks does the camera still work with Mi Home App?
 Only if you disable "stop-cloud" and "rtsp-server" services on the "Manage Services" page. Probably it's a good idea to disable IR-control too. Keep in mind that by disabling rtsp server you're not going to have rtsp stream anymore.
 
-## What is the purpose of the big USB on the back of the camera?
+## What is the purpose of the "big" USB on the back of the camera?
 The "big" USB on the back of the camera provides power for second camera to create the 220 degree panorama. (or any other device that can be powered over USB)
 
 
