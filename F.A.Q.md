@@ -3,7 +3,7 @@ Table of Contents
 =================
 
    * [Frequently Asked Questions](#frequently-asked-questions)
-      * [Is it possible to have both RTSP stream and continuous recording](#is-it-possible-to-have-both-rtsp-stream-and-continuous-recording)
+      * [Is it possible to have both RTSP stream and continuous recording?](#is-it-possible-to-have-both-rtsp-stream-and-continuous-recording)
       * [After applying xiaofang hacks does the camera still work with Mi Home App?](#after-applying-xiaofang-hacks-does-the-camera-still-work-with-mi-home-app)
       * [What is the purpose of the "big" USB on the back of the camera?](#what-is-the-purpose-of-the-big-usb-on-the-back-of-the-camera)
       * [The device reboots automatically after ~30 seconds](#the-device-reboots-automatically-after-30-seconds)
