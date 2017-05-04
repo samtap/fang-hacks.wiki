@@ -3,6 +3,7 @@ Table of Contents
 =================
 
    * [Frequently Asked Questions](#frequently-asked-questions)
+      * [Is it possible to have both RTSP stream and continuous recording](#is-it-possible-to-have-both-rtsp-stream-and-continuous-recording)
       * [After applying xiaofang hacks does the camera still work with Mi Home App?](#after-applying-xiaofang-hacks-does-the-camera-still-work-with-mi-home-app)
       * [What is the purpose of the "big" USB on the back of the camera?](#what-is-the-purpose-of-the-big-usb-on-the-back-of-the-camera)
       * [The device reboots automatically after ~30 seconds](#the-device-reboots-automatically-after-30-seconds)
@@ -12,8 +13,11 @@ Table of Contents
       * [The timezone is incorrect](#the-timezone-is-incorrect)
       * [Difference between "stop cloud" script and "disable cloud" checkbox](#difference-between-stop-cloud-script-and-disable-cloud-checkbox)
 
+## Is it possible to have both RTSP stream and continuous recording?
+No. At the time being you can have only RTSP or (Mi App + Continuous Recording + Motion Detection). But not both.
+
 ## After applying xiaofang hacks does the camera still work with Mi Home App?
-Only if you disable "stop-cloud" and "rtsp-server" services on the "Manage Services" page. Probably it's a good idea to disable IR-control too. Keep in mind that by disabling rtsp server you're not going to have rtsp stream anymore.
+Only if you disable "stop-cloud" and "rtsp-server" services on the "Manage Services" page. Probably it's a good idea to disable IR-control too. Keep in mind that by disabling RTSP server you're not going to have RTSP stream anymore.
 
 ## What is the purpose of the "big" USB on the back of the camera?
 The "big" USB on the back of the camera provides power for second camera to create the 220 degree panorama. (or any other device that can be powered over USB)
