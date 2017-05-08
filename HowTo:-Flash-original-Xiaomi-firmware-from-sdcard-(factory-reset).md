@@ -1,3 +1,4 @@
+# Via SSH / Serial
 1. Download firmware file "upd_isa.camera.isc5.bin.extracted" from: [firmware v3.0.3.56](https://mega.nz/#!GBghwbpY!btf0jxHPFTPtifqNJNMHXEiRd3H5DkUtOJYOq8QpgfQ)
 1. Extract the file and place the files in the root of your SDCard on the first (FAT) partition "mmcblk0p1"
 1. Connect with Serial to the camera (via PUTTY, Serial 115200)
@@ -11,6 +12,12 @@
 1. Check the output for "fwupdate end!"
 1. Eject SDCard
 1. Reboot device with: reboot
+
+# Via SDCard
+1. Download firmware file "upd_isa.camera.isc5.bin.extracted" from: [firmware v3.0.3.56](https://mega.nz/#!GBghwbpY!btf0jxHPFTPtifqNJNMHXEiRd3H5DkUtOJYOq8QpgfQ)
+1. Extract the file and place the files in the root of your SDCard on the first (FAT) partition "mmcblk0p1"
+1. Rename "0.elf" to "FIRMWARE_660R.bin"
+1. Push setup button while powering up the device. The device should auto reboot after flashing.
 
 The device should now be factory reset. Thus requires the setup process (setup button, qr code scan, etc.)
 
