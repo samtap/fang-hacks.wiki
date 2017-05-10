@@ -1,8 +1,9 @@
 # Guides
-* https://www.youtube.com/watch?v=eiUdSjby57M
-* https://www.youtube.com/watch?v=A0UwBi2uQNI
+* http://bobbyromeo.com/technology/xiaomi-smart-1080p-wifi-ip-camera-rtsp-streaming-hack/
 * http://www.gadgetvictims.com/2017/04/rtsp-hack-for-xiaomi-mi-square-xiaofang.html
 * http://rostylesbonstuyaux.fr/tuto-jeedom-camera-ip-xiaomi-xiaofang-1080p/ (French)
+* https://www.youtube.com/watch?v=eiUdSjby57M
+* https://www.youtube.com/watch?v=A0UwBi2uQNI
 
 # Teardowns
 
