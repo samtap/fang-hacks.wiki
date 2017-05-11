@@ -12,12 +12,12 @@ If you have access to the console (ssh, telnet, serial), you should be able to l
 8. Execute: dd if=/dev/mtdblock4 of=mtdblock4.img bs=4096   [rootfs-rw]
 9. Execute: dd if=/dev/mtdblock5 of=mtdblock5.img bs=4096   [user]
 10. Execute: /bin/nvram_utility list
-11. Execute: /bin/nvram_get UserRelated -f UserRelated.nvr
-12. Execute: /bin/nvram_get UserRelated_UID -f UserRelated_UID.nvr
-13. Execute: /bin/nvram_get UserRelated_SSID -f UserRelated_SSID.nvr
-14. Execute: /bin/nvram_get NetRelated -f NetRelated.nvr
-15. Execute: /bin/nvram_get NetRelated_IP -f NetRelated_IP.nvr
-16. Execute: /bin/nvram_get NetRelated_MAC -f NetRelated_MAC.nvr
+11. Execute: /bin/nvram_get -f UserRelated UserRelated.nvr
+12. Execute: /bin/nvram_get -f UserRelated_UID UserRelated_UID.nvr
+13. Execute: /bin/nvram_get -f UserRelated_SSID UserRelated_SSID.nvr
+14. Execute: /bin/nvram_get -f NetRelated NetRelated.nvr
+15. Execute: /bin/nvram_get -f NetRelated_IP NetRelated_IP.nvr
+16. Execute: /bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr
 
 
 
