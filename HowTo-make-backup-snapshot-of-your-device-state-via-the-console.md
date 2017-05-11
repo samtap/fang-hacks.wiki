@@ -1,5 +1,7 @@
 It can be a good idea to a backup of your device's memory state, especially before installing a new firmware. New firmware versions may introduce bugs, region blocking or firmware downgrading blocking. With backups of the current state of your device, it !MIGHT! help you to get your device back to it's current state.
 
+Based upon firmware version v3.0.3.56. 
+
 # Backup via console to SDCard
 If you have access to the console (SSH, telnet, serial), you should be able to login to your device and create a snapshot of the state of your device and store it for when-needed. These are the steps to follow:
 1. Logon to your device via SSH, Telnet of Serial. (root / ismart12)
