@@ -26,8 +26,7 @@ If you have access to the console (SSH, telnet, serial), you should be able to l
 
 # Backup via snx_autostart.sh
 1. Create a file on your sdcard and paste the following content:
-``
-    #!/bin/sh
+``    #!/bin/sh
 
     cd /media/$MDEV/
     cat /proc/partitions > partitions.proc
