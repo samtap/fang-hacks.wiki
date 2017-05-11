@@ -12,13 +12,12 @@ If you have access to the console (ssh, telnet, serial), you should be able to l
 8. Execute: dd if=/dev/mtdblock4 of=mtdblock4.img bs=4096   [rootfs-rw]
 9. Execute: dd if=/dev/mtdblock5 of=mtdblock5.img bs=4096   [user]
 10. Execute: /bin/nvram_utility list
-11. Execute: /bin/nvram_get -f UserRelated UserRelated.nvr
-12. Execute: /bin/nvram_get -f UserRelated_UID UserRelated_UID.nvr
-13. Execute: /bin/nvram_get -f UserRelated_SSID UserRelated_SSID.nvr
-14. Execute: /bin/nvram_get -f NetRelated NetRelated.nvr
-15. Execute: /bin/nvram_get -f NetRelated_IP NetRelated_IP.nvr
-16. Execute: /bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr
-
+11. Execute: /bin/nvram_get -f UserRelated UserRelated.nvr [273 bytes]
+12. Execute: /bin/nvram_get -f UserRelated_UID UserRelated_UID.nvr [200 bytes]
+13. Execute: /bin/nvram_get -f UserRelated_SSID UserRelated_SSID.nvr [73 bytes]
+14. Execute: /bin/nvram_get -f NetRelated NetRelated.nvr [0 bytes]
+15. Execute: /bin/nvram_get -f NetRelated_IP NetRelated_IP.nvr [0 bytes]
+16. Execute: /bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr [0 bytes]
 
 
 
@@ -33,3 +32,5 @@ The files do need some preperation before a restore can be done. For some reason
 * mtdblock5.bin: backup-size=  262.144 bytes  fatupdate-size: <not yet determined>
 
 At the moment i don't know why the backup files can't directly/unaltered be flashed back to MTD blocks.
+
+The NVRam backups probably can be restored via the console (ssh, telnet, serial) with the utility "/bin/nvram_set". I didn't try this yet.
