@@ -26,7 +26,7 @@ If you have access to the console (SSH, telnet, serial), you should be able to l
 
 # Backup via snx_autostart.sh
 1. Create a file on your sdcard and paste the following content:
-``    #!/bin/sh
+`    #!/bin/sh
 
     cd /media/$MDEV/
     cat /proc/partitions > partitions.proc
@@ -44,7 +44,7 @@ If you have access to the console (SSH, telnet, serial), you should be able to l
     /bin/nvram_get -f NetRelated NetRelated.nvr
     /bin/nvram_get -f NetRelated_IP NetRelated_IP.nvr
     /bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr 
-
+`
 
 
 # Backup via Serial console, U-Boot
