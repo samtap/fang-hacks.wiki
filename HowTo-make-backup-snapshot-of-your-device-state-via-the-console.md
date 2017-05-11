@@ -11,6 +11,16 @@ If you have access to the console (ssh, telnet, serial), you should be able to l
 7. Execute: dd if=/dev/mtdblock3 of=mtdblock3.bin bs=4096   [rescue]
 8. Execute: dd if=/dev/mtdblock4 of=mtdblock4.img bs=4096   [rootfs-rw]
 9. Execute: dd if=/dev/mtdblock5 of=mtdblock5.img bs=4096   [user]
+10. Execute: /bin/nvram_utility list
+11. Execute: /bin/nvram_get UserRelated -f UserRelated.nvr
+12. Execute: /bin/nvram_get UserRelated_UID -f UserRelated_UID.nvr
+13. Execute: /bin/nvram_get UserRelated_SSID -f UserRelated_SSID.nvr
+14. Execute: /bin/nvram_get NetRelated -f NetRelated.nvr
+15. Execute: /bin/nvram_get NetRelated_IP -f NetRelated_IP.nvr
+16. Execute: /bin/nvram_get NetRelated_MAC -f NetRelated_MAC.nvr
+
+
+
 
 # Restore from SDCard via Serial console, U-Boot
 To restore your device based on these backups, you'll have to do it via a serial console via u-boot. You can then use fatupdate to restore the data on your device. 
