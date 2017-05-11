@@ -15,10 +15,10 @@ If you have access to the console (ssh, telnet, serial), you should be able to l
 # Restore from SDCard via Serial console, U-Boot
 To restore your device based on these backups, you'll have to do it via a serial console via u-boot. You can then use fatupdate to restore the data on your device. 
 The files do need some preperation before a restore can be done. For some reason the files are too long and need to be truncated to a specific size. I used https://code.google.com/archive/p/trunc/ to cut my files down to the correct size.
-mtdblock0.bin: backup-size=  786.432 bytes  fatupdate-size: <not yet determined>
-mtdblock1.bin: backup-size=3.145.728 bytes  fatupdate-size: 3.038.292 bytes
-mtdblock2.bin: backup-size=7.340.032 bytes  fatupdate-size: 7.155.824 bytes
-mtdblock3.bin: backup-size=4.194.304 bytes  fatupdate-size: <not yet determined>
-mtdblock4.bin: backup-size=1.048.576 bytes  fatupdate-size: <not yet determined>
-mtdblock5.bin: backup-size=  262.144 bytes  fatupdate-size: <not yet determined>
+* mtdblock0.bin: backup-size=  786.432 bytes  fatupdate-size: <not yet determined>
+* mtdblock1.bin: backup-size=3.145.728 bytes  fatupdate-size: 3.038.292 bytes
+* mtdblock2.bin: backup-size=7.340.032 bytes  fatupdate-size: 7.155.824 bytes
+* mtdblock3.bin: backup-size=4.194.304 bytes  fatupdate-size: <not yet determined>
+* mtdblock4.bin: backup-size=1.048.576 bytes  fatupdate-size: <not yet determined>
+* mtdblock5.bin: backup-size=  262.144 bytes  fatupdate-size: <not yet determined>
 At the moment i don't know why the backup files can't directly/unaltered be flashed back to MTD blocks.
