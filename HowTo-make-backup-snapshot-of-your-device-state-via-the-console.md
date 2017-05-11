@@ -21,4 +21,5 @@ The files do need some preperation before a restore can be done. For some reason
 * mtdblock3.bin: backup-size=4.194.304 bytes  fatupdate-size: <not yet determined>
 * mtdblock4.bin: backup-size=1.048.576 bytes  fatupdate-size: <not yet determined>
 * mtdblock5.bin: backup-size=  262.144 bytes  fatupdate-size: <not yet determined>
+
 At the moment i don't know why the backup files can't directly/unaltered be flashed back to MTD blocks.
