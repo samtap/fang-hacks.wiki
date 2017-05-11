@@ -26,26 +26,25 @@ If you have access to the console (SSH, telnet, serial), you should be able to l
 
 # Backup via snx_autostart.sh
 1. Create a file on your sdcard and paste the following content:
-`
-#!/bin/sh
+    #!/bin/sh
 
-cd /media/$MDEV/
-cat /proc/partitions > partitions.proc
-cat /proc/mtd > mtd.proc
-dd if=/dev/mtdblock0 of=mtdblock0.bin bs=4096
-dd if=/dev/mtdblock1 of=mtdblock1.bin bs=4096
-dd if=/dev/mtdblock2 of=mtdblock2.bin bs=4096
-dd if=/dev/mtdblock3 of=mtdblock3.bin bs=4096
-dd if=/dev/mtdblock4 of=mtdblock4.img bs=4096
-dd if=/dev/mtdblock5 of=mtdblock5.img bs=4096
-/bin/nvram_utility list  > list.nvr
-/bin/nvram_get -f UserRelated UserRelated.nvr
-/bin/nvram_get -f UserRelated_UID UserRelated_UID.nvr
-/bin/nvram_get -f UserRelated_SSID UserRelated_SSID.nvr
-/bin/nvram_get -f NetRelated NetRelated.nvr
-/bin/nvram_get -f NetRelated_IP NetRelated_IP.nvr
-/bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr 
-`
+    cd /media/$MDEV/
+    cat /proc/partitions > partitions.proc
+    cat /proc/mtd > mtd.proc
+    dd if=/dev/mtdblock0 of=mtdblock0.bin bs=4096
+    dd if=/dev/mtdblock1 of=mtdblock1.bin bs=4096
+    dd if=/dev/mtdblock2 of=mtdblock2.bin bs=4096
+    dd if=/dev/mtdblock3 of=mtdblock3.bin bs=4096
+    dd if=/dev/mtdblock4 of=mtdblock4.img bs=4096
+    dd if=/dev/mtdblock5 of=mtdblock5.img bs=4096
+    /bin/nvram_utility list  > list.nvr
+    /bin/nvram_get -f UserRelated UserRelated.nvr
+    /bin/nvram_get -f UserRelated_UID UserRelated_UID.nvr
+    /bin/nvram_get -f UserRelated_SSID UserRelated_SSID.nvr
+    /bin/nvram_get -f NetRelated NetRelated.nvr
+    /bin/nvram_get -f NetRelated_IP NetRelated_IP.nvr
+    /bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr 
+
 
 
 # Backup via Serial console, U-Boot
