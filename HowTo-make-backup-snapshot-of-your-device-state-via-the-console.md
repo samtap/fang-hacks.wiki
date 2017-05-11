@@ -24,8 +24,8 @@ If you have access to the console (SSH, telnet, serial), you should be able to l
 16. Execute: /bin/nvram_get -f NetRelated_MAC NetRelated_MAC.nvr [0 bytes]
 17. Eject the SDCard and check the result of the backup
 
-# Backup via snx_autostart.sh
-1. Create a file on your sdcard and paste the following content:
+# Backup via snx_autorun.sh on SDCard
+1. Create the file 'snx_autorun.sh' on your sdcard and paste the following content:
 
     #!/bin/sh
 
