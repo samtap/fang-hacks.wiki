@@ -1,3 +1,6 @@
+### Photos
+![Front](http://i.imgur.com/XLHEeOP.jpg)  ![Rear](http://i.imgur.com/zGYRxgg.jpg)
+
 ### Parts List
 
 * [U.FL to RP-SMA cable + 3 dBi 2.4GHz antenna](http://www.ebay.com/itm/1x2-4GHz-3dBi-RP-SMA-Wifi-Antenna-IPX-U-fl-Pigtail-Cable-For-mini-PC-PCI-Card-DW-/192068811355)
