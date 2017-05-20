@@ -26,5 +26,6 @@
 * Attach the U.FL connector from the antenna cable to the printed circuit board.
 * Loop any excess antenna cable beneath the camera, being careful not to block the mini-SD card slot or the reset button.
 * Reinstall the bottom of the camera.  Reapply both silver screws to hold the bottom in place.
-* Attach the external wi-fi antenna to the RP-SMA connector on the rear of the camera.
+* Attach the external wi-fi antenna to the RP-SMA connector on the rear of the camera.  
+
 **Enjoy increased range and signal strength from your Xiaofang camera!**
