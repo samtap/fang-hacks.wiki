@@ -40,3 +40,5 @@ Please list your ideas and feature requests here so samtap and other devs can ch
 
   - web UI to configure resolution/bitrate/IR control (IR cut and/or IR LED setting)/enable OSD
 
+  - add config page allowing adjustment of resolution, rotation, etc
+
