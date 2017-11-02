@@ -162,6 +162,8 @@ Let's try to make some changes....
 * vi /media/cramfs/usr/share/hostapd.conf
 * vi /media/cramfs/usr/share/udhcpd_wpa2.conf
 * Modify files in: /media/cramfs/root/etc_default
+* Change timezone in: vi /media/cramfs/root/etc_default/TZ
+* Stop autostarting of "iSC3S" (Xiaomi Cloud)  vi /media/cramfs/root/etc_default/init.d
 1. Once the changes are done, use mkcramfs to create the cramfs image again:
 mkcramfs /media/newcramfs part3-new.bin
 
