@@ -129,9 +129,17 @@ dd iflag=skip_bytes,count_bytes skip=28808 count=3038292 if=imagetable.bin of=pa
 dd iflag=skip_bytes,count_bytes skip=3067100 count=7155824 if=imagetable.bin of=part3.bin
 ```
 Let's try to recognize the parts...
-1. Part1.bin... nothing there.
-1. Part2.bin... 27 05 19 56. This is an uImage header. This is te kernel uImage.
-1. Part3.bin... This is a CRAMFS filesystem image. Probably the rootfs.
+1. Part1.bin...  Run:
+```
+file part1.bin
+file part2.bin
+file part3.bin
+```
 
+Let's try to mount the CramFS filesystem image.
+```
+mkdir -p /media/cramfs
+sudo mount -t cramfs -o loop part3.bin /media/cramfs/
+```
 
 xxxxxxx1. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
