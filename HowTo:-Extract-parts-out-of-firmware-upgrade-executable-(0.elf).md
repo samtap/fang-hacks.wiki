@@ -120,15 +120,18 @@ ff ff ab 00 : Flash End address
 00 00 00 00 
 ```
 Apparently there are 3 images in this firmware file. We have 3 image offset: 0x00005e84, 0x00006e84 and 0x0002ecad8.
-The imagetable above has a reserved space of 512 bytes. We need to add this on top of the image offset: 0x0006084, 0x0007084 and 0x0002ECCD8.
+The imagetable above has a reserved space of 512 bytes. We need to add this on top of the image offset with also the imagetable size (4 bytes): 0x0006088, 0x0007088 and 0x0002ECCDC.
 
 1. Use DD to extract the part from the section: 
 ```
-dd iflag=skip_bytes,count_bytes skip=24708 count=4096 if=imagetable.bin of=part1.bin
-dd iflag=skip_bytes,count_bytes skip=28804 count=3038292 if=imagetable.bin of=part2.bin
-dd iflag=skip_bytes,count_bytes skip=3067096 count=7155824 if=imagetable.bin of=part3.bin
+dd iflag=skip_bytes,count_bytes skip=24712 count=4096 if=imagetable.bin of=part1.bin
+dd iflag=skip_bytes,count_bytes skip=28808 count=3038292 if=imagetable.bin of=part2.bin
+dd iflag=skip_bytes,count_bytes skip=3067100 count=7155824 if=imagetable.bin of=part3.bin
 ```
-
+Let's try to recognize the parts...
+1. Part1.bin... nothing there.
+1. Part2.bin... 27 05 19 56. This is an uImage header. This is te kernel uImage.
+1. Part3.bin... This is a CRAMFS filesystem image. Probably the rootfs.
 
 
 xxxxxxx1. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
