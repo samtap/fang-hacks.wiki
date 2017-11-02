@@ -129,17 +129,32 @@ dd iflag=skip_bytes,count_bytes skip=28808 count=3038292 if=imagetable.bin of=pa
 dd iflag=skip_bytes,count_bytes skip=3067100 count=7155824 if=imagetable.bin of=part3.bin
 ```
 Let's try to recognize the parts...
-1. Part1.bin...  Run:
+1. Run:
 ```
 file part1.bin
+part1.bin: ISO-8859 text, with very long lines, with no line terminators
 file part2.bin
+part2.bin: u-boot legacy uImage, Linux-2.6.35.12, Linux/ARM, OS Kernel Image (Not compressed), 3038112 bytes, Thu Jan 19 09:52:35 2017, Load Address: 0x00008000, Entry Point: 0x00008040, Header CRC: 0x00009465, Data CRC: 0x00007A28
 file part3.bin
+error!
+```
+Apparently part3.bin is not correctly. Looking at the file with an hexeditor we can definitly recognize CRAMFS signatures. We are missing 4 bytes of the header. Let's try to move it forward with for bytes:
+```
+dd iflag=skip_bytes,count_bytes skip=3067096 count=7155824 if=imagetable.bin of=part3.bin
+file part3.bin
+part3.bin: Linux Compressed ROM File System data, little endian size 7155712 version #2 sorted_dirs CRC 0xd01d396d, edition 0, 3726 blocks, 426 files
 ```
 
 Let's try to mount the CramFS filesystem image.
 ```
 mkdir -p /media/cramfs
 sudo mount -t cramfs -o loop part3.bin /media/cramfs/
+cd /media/cramfs
+ls
 ```
+Let's try to make some changes....
+
+Replacing chinese audio files..
+
 
 xxxxxxx1. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
