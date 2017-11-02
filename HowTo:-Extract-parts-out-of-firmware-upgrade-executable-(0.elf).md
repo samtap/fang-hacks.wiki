@@ -156,10 +156,12 @@ Let's try to make some changes....
 1. Create a new directory: mkdir /media/newcramfs
 1. find /media/cramfs > /tmp/filelist.txt
 1. cat /tmp/filelist.txt | cpio -pdm /media/newcramfs
-1. Replacing chinese audio files in directory: /media/cramfs/usr/share/notify
-Remove MacOs finder cache file: rm /media/cramfs/usr/share/notify/.DS_Store
-vi /media/cramfs/usr/share/hostapd.conf
-vi /media/cramfs/usr/share/udhcpd_wpa2.conf
+1. 
+* Replacing chinese audio files in directory: /media/cramfs/usr/share/notify
+* Remove MacOs finder cache file: rm /media/cramfs/usr/share/notify/.DS_Store
+* vi /media/cramfs/usr/share/hostapd.conf
+* vi /media/cramfs/usr/share/udhcpd_wpa2.conf
+* Modify files in: /media/cramfs/root/etc_default
 1. Once the changes are done, use mkcramfs to create the cramfs image again:
 mkcramfs /media/newcramfs part3-new.bin
 
