@@ -1,5 +1,5 @@
 In this howto i describe the steps needed to extract the various parts out of the 0.elf firmware update executable. I've based this howto on the 3.0.3.56 firmware file. When you execute the 0.elf firmware it will flash the firmware and give the following output:
-
+```
     image table size:0x0000003c
     index:0
     reservations:0x12345678
@@ -15,12 +15,110 @@ In this howto i describe the steps needed to extract the various parts out of th
     size:0x002e5c54
     flash start address:0x000c0000
     flash end address:0x003bffff
+```
+I've used this output to base the method to use for extracting the firmware parts.
+1. Extract the firmware file (upd_isa.camera.isc5.bin) using 7zip
+2. Take the 0.elf file as this contains all the firmware parts (kernel, rootfs, etc)
+3. Use objdump from the toolchain to view the file structure of 0.elf:
+   /home/dev/SN986_1.50_037a_20151022_1049/snx_sdk/toolchain/crosstool-4.5.2/bin/arm-linux-objdump -h 0.elf
+   This is the output of the objdump:
+```
+0.elf:     file format elf32-littlearm
 
-1. Extract the firmware file (upd_isa.camera.isc5.bin)
-2. Take the 0.elf file
-3. Use objcopy from the toolchain to extract the ".image.table" section:
-/home/dev/SN986_1.50_037a_20151022_1049/snx_sdk/toolchain/crosstool-4.5.2/bin/arm-linux-objcopy -O binary --only-section=.image.table 0.elf 0elf.imagetable
-4. Take the offset you want to extract (fi. kernel) 6e84 and add 0x17C0 to the offset (0x0006e84 + 0x017C)==0x0008644)
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .interp       00000014  000080f4  000080f4  000000f4  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .hash         000000c0  00008108  00008108  00000108  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  2 .dynsym       000001d0  000081c8  000081c8  000001c8  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .dynstr       000000d9  00008398  00008398  00000398  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .rel.plt      000000a0  00008474  00008474  00000474  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  5 .init         00000010  00008514  00008514  00000514  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  6 .plt          00000104  00008524  00008524  00000524  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  7 .text         00000d84  00008628  00008628  00000628  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  8 .fini         00000010  000093ac  000093ac  000013ac  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  9 .rodata       00000200  000093bc  000093bc  000013bc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 10 .image.table  009bfd70  000095c0  000095c0  000015c0  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 11 .eh_frame     00000004  009c9330  009c9330  009c1330  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 12 .init_array   00000004  009d1334  009d1334  009c1334  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 13 .fini_array   00000004  009d1338  009d1338  009c1338  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 14 .jcr          00000004  009d133c  009d133c  009c133c  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 15 .dynamic      000000b8  009d1340  009d1340  009c1340  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 16 .got          0000005c  009d13f8  009d13f8  009c13f8  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 17 .data         00000008  009d1454  009d1454  009c1454  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 18 .bss          0000001c  009d145c  009d145c  009c145c  2**2
+                  ALLOC
+ 19 .comment      0000005e  00000000  00000000  009c145c  2**0
+                  CONTENTS, READONLY
+ 20 .ARM.attributes 00000029  00000000  00000000  009c14ba  2**0
+                  CONTENTS, READONLY
+ 21 .debug_aranges 00000040  00000000  00000000  009c14e8  2**3
+                  CONTENTS, READONLY, DEBUGGING
+ 22 .debug_info   00000258  00000000  00000000  009c1528  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 23 .debug_abbrev 00000028  00000000  00000000  009c1780  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 24 .debug_line   0000018a  00000000  00000000  009c17a8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 25 .debug_frame  00000020  00000000  00000000  009c1934  2**2
+                  CONTENTS, READONLY, DEBUGGING
+```  
+   This one stands out, because of it's size:
+```
+ 10 .image.table  009bfd70  000095c0  000095c0  000015c0  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+```
+1. Use objcopy from the toolchain to extract this ".image.table" section:
+   /home/dev/SN986_1.50_037a_20151022_1049/snx_sdk/toolchain/crosstool-4.5.2/bin/arm-linux-objcopy -O binary --only-section=.image.table 0.elf imagetable.bin
+1. View the extracted section using an hex editor. This are the hexcodes of the first 68 bytes:
+```
+3C 00 00 00 78 56 34 12 84 5e 00 00 00 10 00 00 
+00 10 00 00 FF 1F 00 00 78 56 34 12 84 6e 00 00 
+54 5c 2e 00 00 00 0c 00 ff ff 3b 00 78 56 34 12
+d8 ca 2e 00 70 30 6d 00 00 00 3c 00 ff ff ab 00 
+00 00 00 00 
+```
+Using the output during the flashing process we can identify:
+3C 00 00 00 : The size of the image table (0x00003c = 60 bytes)  
+
+78 56 34 12 : Reservations (0x12345678)
+84 5e 00 00 : Offset of the image (0x00005e84)
+00 10 00 00 : Size of the image (0x00001000)
+00 10 00 00 : Flash Start address (0x00001000)
+FF 1F 00 00 : Flash End address (0x00001fff)
+
+78 56 34 12 : Reservations (0x12345678)
+84 6e 00 00 : Offset of the image (0x00006e84)
+54 5c 2e 00 : Size of the image (3038292)
+00 00 0c 00 : Flash Start address
+ff ff 3b 00 : Flash End address
+
+78 56 34 12 : Reservations
+d8 ca 2e 00 : Offset of the image
+70 30 6d 00 : Size of the image
+00 00 3c 00 : Flash Start address
+ff ff ab 00 : Flash End address
+
+00 00 00 00 
+```
+
 5. Convert this calculate offset and the size (0x0002e5c54) to decimal format
 6. Use DD to extract the part from the section: dd iflag=skip_bytes,count_bytes skip=34372 count=3038292 if=0.elf of=0elfkernel.bin
 7. Check with a hexeditor if on offset (0x24) the text "Linux" starts
