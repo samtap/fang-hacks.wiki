@@ -96,6 +96,7 @@ d8 ca 2e 00 70 30 6d 00 00 00 3c 00 ff ff ab 00
 00 00 00 00 
 ```
 Using the output during the flashing process we can identify:
+```
 3C 00 00 00 : The size of the image table (0x00003c = 60 bytes)  
 
 78 56 34 12 : Reservations (0x12345678)
@@ -119,7 +120,7 @@ ff ff ab 00 : Flash End address
 00 00 00 00 
 ```
 
-5. Convert this calculate offset and the size (0x0002e5c54) to decimal format
-6. Use DD to extract the part from the section: dd iflag=skip_bytes,count_bytes skip=34372 count=3038292 if=0.elf of=0elfkernel.bin
-7. Check with a hexeditor if on offset (0x24) the text "Linux" starts
-8. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
+1. Convert this calculate offset and the size (0x0002e5c54) to decimal format
+1. Use DD to extract the part from the section: dd iflag=skip_bytes,count_bytes skip=34372 count=3038292 if=0.elf of=0elfkernel.bin
+1. Check with a hexeditor if on offset (0x24) the text "Linux" starts
+1. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
