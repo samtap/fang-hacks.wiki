@@ -153,8 +153,14 @@ cd /media/cramfs
 ls
 ```
 Let's try to make some changes....
+1. Create a new directory: mkdir /media/newcramfs
+1. find /media/cramfs > /tmp/filelist.txt
+1. cat /tmp/filelist.txt | cpio -pdm /media/newcramfs
+1. 
 
-Replacing chinese audio files..
+1. Once the changes are done, use mkcramfs to create the cramfs image again:
+mkcramfs /media/newcramfs part3-new.bin
+
 
 
 xxxxxxx1. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
