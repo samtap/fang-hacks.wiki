@@ -178,7 +178,36 @@ Let's try to make some changes....
   Comment out the last line: #exec /sbin/init
 
 * vi /media/newcramfs/media/cramfs/root/etc_default/init.d/rcS
+  Comment out the line: #modprobe snx_wdt
   Comment out the last line: #/usr/bin/iSC3S/iSC3S &   
+
+  Add at the end of the file:
+```
+/usr/sbin/telnetd &
+hostapd -B -P /var/run/hostapd.pid /etc/hostapd.conf 
+udhcpd -f /etc/udhcpd.conf &
+```
+
+Place file in: /etc/wpa_supplicant.conf 
+```
+ctrl_interface=/var/run/wpa_supplicant
+
+ctrl_interface_group=0
+
+ap_scan=1
+
+network={
+	ssid="TP-LINK_5EE504"
+	key_mgmt=WPA-PSK 
+	pairwise=CCMP TKIP
+	group=CCMP TKIP WEP104 WEP40
+	scan_ssid=1
+	psk="sonix123"
+	priority=2
+}
+```
+Place file in: /etc/udhcpd.conf
+Place content from: https://raw.githubusercontent.com/samtap/fang-hacks/0d2913f11b6bcf471f97e7bb29e6d4b5777c1dbf/etc/udhcpd.conf
 
 * vi /media/newcramfs/media/cramfs/root/etc_default/TZ
   Modify to: GMT+1:00
