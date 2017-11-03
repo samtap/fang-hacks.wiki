@@ -112,43 +112,52 @@ FF 1F 00 00 : Flash End address (0x00001fff)
 ff ff 3b 00 : Flash End address
 
 78 56 34 12 : Reservations
-d8 ca 2e 00 : Offset of the image (0x0002ecad8)
-70 30 6d 00 : Size of the image  (0x0006d3070= 7155824)
+d8 ca 2e 00 : Offset of the image (0x0002ecad8 = 3066584)
+70 30 6d 00 : Size of the image  (0x0006D3070= 7155824)
 00 00 3c 00 : Flash Start address
 ff ff ab 00 : Flash End address
 
 00 00 00 00 
 ```
-Apparently there are 3 images in this firmware file. We have 3 image offset: 0x00005e84, 0x00006e84 and 0x0002ecad8.
-The imagetable above has a reserved space of 512 bytes. We need to add this on top of the image offset with also the imagetable size (4 bytes): 0x0006088, 0x0007088 and 0x0002ECCDC.
+Apparently there are 3 images in this firmware file. We have 3 image offset: 0x00005e84 (=24196), 0x00006e84 (=28292) and 0x0002ecad8 (=3066584).
+The imagetable above has a reserved space of 512 bytes. We need to add this on top of the image offset with also the imagetable size (4 bytes): 0x0006088 (=24712), 0x0007088 (=28808) and 0x0002ECCDC (=3067100).
+We can further inspect this using "binwalk" on the file.
+
+At offset 0x0007088 (28808) binwalk finds a uImage of a kernel with a size of 3038112 bytes.
+At offset 0x002ECCD8 (3067096) binwalk finds a CRAMFS image with a size of 7155712 bytes. 
 
 1. Use DD to extract the part from the section: 
 ```
 dd iflag=skip_bytes,count_bytes skip=24712 count=4096 if=imagetable.bin of=part1.bin
-dd iflag=skip_bytes,count_bytes skip=28808 count=3038292 if=imagetable.bin of=part2.bin
-dd iflag=skip_bytes,count_bytes skip=3067100 count=7155824 if=imagetable.bin of=part3.bin
+dd iflag=skip_bytes,count_bytes skip=28808 count=3038292 if=imagetable.bin of=/home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/uImage
+dd iflag=skip_bytes,count_bytes skip=3067100 count=7155824 if=imagetable.bin of=/tmp/rootfs.cramfs
 ```
-Let's try to recognize the parts...
+Check the parts...
 1. Run:
 ```
 file part1.bin
 part1.bin: ISO-8859 text, with very long lines, with no line terminators
-file part2.bin
-part2.bin: u-boot legacy uImage, Linux-2.6.35.12, Linux/ARM, OS Kernel Image (Not compressed), 3038112 bytes, Thu Jan 19 09:52:35 2017, Load Address: 0x00008000, Entry Point: 0x00008040, Header CRC: 0x00009465, Data CRC: 0x00007A28
-file part3.bin
+
+file uImage
+uImage: u-boot legacy uImage, Linux-2.6.35.12, Linux/ARM, OS Kernel Image (Not compressed), 3038112 bytes, Thu Jan 19 09:52:35 2017, Load Address: 0x00008000, Entry Point: 0x00008040, Header CRC: 0x00009465, Data CRC: 0x00007A28
+
+file /tmp/rootfs.cramfs
 error!
 ```
-Apparently part3.bin is not correctly. Looking at the file with an hexeditor we can definitly recognize CRAMFS signatures. We are missing 4 bytes of the header. Let's try to move it forward with for bytes:
+
+After checking the parts. The conclusion is that we should not add the 4 bytes to starting offset for part3.bin.
+So:
 ```
-dd iflag=skip_bytes,count_bytes skip=3067096 count=7155824 if=imagetable.bin of=part3.bin
-file part3.bin
-part3.bin: Linux Compressed ROM File System data, little endian size 7155712 version #2 sorted_dirs CRC 0xd01d396d, edition 0, 3726 blocks, 426 files
+dd iflag=skip_bytes,count_bytes skip=3067096 count=7155824 if=imagetable.bin of=/tmp/rootfs.cramfs
+
+file /tmp/rootfs.cramfs
+rootfs.cramfs: Linux Compressed ROM File System data, little endian size 7155712 version #2 sorted_dirs CRC 0xd01d396d, edition 0, 3726 blocks, 426 files
 ```
 
 Let's try to mount the CramFS filesystem image.
 ```
 mkdir -p /media/cramfs
-sudo mount -t cramfs -o loop part3.bin /media/cramfs/
+sudo mount -t cramfs -o loop /tmp/rootfs.cramfs /media/cramfs
 cd /media/cramfs
 ls
 ```
@@ -165,8 +174,22 @@ Let's try to make some changes....
 * Change timezone in: vi /media/cramfs/root/etc_default/TZ
 * Stop autostarting of "iSC3S" (Xiaomi Cloud)  vi /media/cramfs/root/etc_default/init.d
 1. Once the changes are done, use mkcramfs to create the cramfs image again:
-mkcramfs /media/newcramfs part3-new.bin
+/home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/toolchain/crosstool-4.5.2/bin/mkcramfs /media/newcramfs /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/rootfs.cramfs
 
+cp /media/sf_Temp/uImage /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/uImage
+yum install ncurses-dev
 
+make menuconfig
+deselect both options in Uboot Partition Size
+deselect NVRAM Partion > NVRAM Factory Partition
+deselect NVRAM Partition > NVRAM User Partition
+select Kernel Partition > Put Kernel into FIRMWARE.BIN
+select Kernel Patition > Put Kernel into FIRMWARE_F.bin
+select Root File System Partition > Put Rootfs into FIRMWARE.bin
+select Root File System Partition > Put Rootfs into FIRMWARE_F.bin
+deselect Rescue System Partition
+select Configure File Partition > (both) erase
+
+make firmware
 
 xxxxxxx1. You can flash the resulting file from Uboot with: fatupdate mmc 0x000C0000 0elfkernel.bin kernel verify
