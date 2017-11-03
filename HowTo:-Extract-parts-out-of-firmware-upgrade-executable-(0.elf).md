@@ -173,8 +173,19 @@ Let's try to make some changes....
 * Modify files in: /media/cramfs/root/etc_default
 * Change timezone in: vi /media/cramfs/root/etc_default/TZ
 * Stop autostarting of "iSC3S" (Xiaomi Cloud)  vi /media/cramfs/root/etc_default/init.d
+
+* vi /media/newcramfs/media/cramfs/linuxrc
+  Comment out the last line: #exec /sbin/init
+
+* vi /media/newcramfs/media/cramfs/root/etc_default/init.d/rcS
+  Comment out the last line: #/usr/bin/iSC3S/iSC3S &   
+
+* vi /media/newcramfs/media/cramfs/root/etc_default/TZ
+  Modify to: GMT+1:00
+
+
 1. Once the changes are done, use mkcramfs to create the cramfs image again:
-/home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/toolchain/crosstool-4.5.2/bin/mkcramfs /media/newcramfs /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/rootfs.cramfs
+/home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/toolchain/crosstool-4.5.2/bin/mkcramfs /media/newcramfs/media/cramfs/ /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/rootfs.cramfs
 
 cp /media/sf_Temp/uImage /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/uImage
 yum install ncurses-dev
