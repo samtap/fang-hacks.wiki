@@ -145,13 +145,18 @@ file /tmp/rootfs.cramfs
 error!
 ```
 
-After checking the parts. The conclusion is that we should not add the 4 bytes to starting offset for part3.bin.
+After checking the parts. The conclusion is that we should not add the 4 bytes to starting offset for rootfs.cramfs.
 So:
 ```
 dd iflag=skip_bytes,count_bytes skip=3067096 count=7155824 if=imagetable.bin of=/tmp/rootfs.cramfs
 
 file /tmp/rootfs.cramfs
 rootfs.cramfs: Linux Compressed ROM File System data, little endian size 7155712 version #2 sorted_dirs CRC 0xd01d396d, edition 0, 3726 blocks, 426 files
+```
+
+Also the kernel image specifies a different size: 3038112.
+```
+dd iflag=skip_bytes,count_bytes skip=28808 count=3038112 if=imagetable.bin of=/home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/image/uImage
 ```
 
 Let's try to mount the CramFS filesystem image.
