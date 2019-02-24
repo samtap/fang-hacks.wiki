@@ -19,6 +19,8 @@ Please list your ideas and feature requests here so samtap and other devs can ch
 
   - mounting a mass storage device connected to the USB port
 
+  - change EXT2 of main partition to e.g FAT32 as more friendly to microSD cards FS (Due to fewer read/write cycles)
+
 
 - Motion Detection
 
